@@ -1,0 +1,38 @@
+appId: local.lectoreditormd
+productName: MDReader
+asar: true
+directories:
+  output: release/MDReader/${version}
+files:
+  - desktop/**
+  - locales/**
+  - dist/**
+  - build/icon.png
+  - "!node_modules/**"
+fileAssociations:
+  - ext: [md, markdown]
+    name: Markdown
+    description: Documento Markdown
+    icon: md-document
+    mimeType: text/markdown
+    role: Editor
+    rank: Alternate
+win:
+  target: nsis
+  icon: build/icon.ico
+  signExecutable: false
+  artifactName: MDReader-Setup-${version}-${arch}.${ext}
+nsis:
+  perMachine: true
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+mac:
+  target: dmg
+  icon: build/icon.png
+linux:
+  target: [AppImage, deb]
+  icon: build/icon.png
+  category: Utility
+  mimeTypes: [text/markdown]
+deb:
+  maintainer: MDReader <editor-markdown@localhost>

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data: blob:; connect-src 'self' ws://127.0.0.1:1420" />
+    <title>MDReader</title>
+  </head>
+  <body>
+    <header class="top-tools" id="top-tools">
+      <button id="show-tools" class="show-tools" type="button" aria-controls="tools" aria-expanded="false" data-i18n="menu"></button>
+      <nav class="tools menu-bar" id="tools" data-i18n-aria-label="mainMenu" role="menubar">
+        <div class="menu-section" role="none">
+          <button id="file-menu" type="button" role="menuitem" aria-haspopup="menu" aria-expanded="false" aria-controls="file-items" tabindex="0" data-i18n="file"></button>
+          <div id="file-items" class="menu-items" role="menu" aria-labelledby="file-menu" hidden>
+            <button id="new-file" type="button" role="menuitem" tabindex="-1"><span data-i18n="newFile"></span><kbd data-shortcut="N" aria-hidden="true"></kbd></button>
+            <button id="open-file" type="button" role="menuitem" tabindex="-1"><span data-i18n="openFile"></span><kbd data-shortcut="O" aria-hidden="true"></kbd></button>
+            <button id="save-file" type="button" role="menuitem" tabindex="-1"><span data-i18n="save"></span><kbd data-shortcut="S" aria-hidden="true"></kbd></button>
+            <button id="exit-app" type="button" role="menuitem" tabindex="-1" data-i18n="exit"></button>
+          </div>
+        </div>
+        <div class="menu-section" role="none">
+          <button id="edit-menu" type="button" role="menuitem" aria-haspopup="menu" aria-expanded="false" aria-controls="edit-items" tabindex="-1" data-i18n="edit"></button>
+          <div id="edit-items" class="menu-items" role="menu" aria-labelledby="edit-menu" hidden>
+            <button id="undo-edit" type="button" role="menuitem" tabindex="-1"><span data-i18n="undo"></span><kbd data-shortcut="Z" aria-hidden="true"></kbd></button>
+            <button id="redo-edit" type="button" role="menuitem" tabindex="-1"><span data-i18n="redo"></span><kbd data-shortcut="Y" aria-hidden="true"></kbd></button>
+            <button id="cut-edit" type="button" role="menuitem" tabindex="-1"><span data-i18n="cut"></span><kbd data-shortcut="X" aria-hidden="true"></kbd></button>
+            <button id="copy-edit" type="button" role="menuitem" tabindex="-1"><span data-i18n="copy"></span><kbd data-shortcut="C" aria-hidden="true"></kbd></button>
+            <button id="paste-edit" type="button" role="menuitem" tabindex="-1"><span data-i18n="paste"></span><kbd data-shortcut="V" aria-hidden="true"></kbd></button>
+            <button id="select-edit" type="button" role="menuitem" tabindex="-1"><span data-i18n="selectAll"></span><kbd data-shortcut="A" aria-hidden="true"></kbd></button>
+            <hr class="menu-separator" role="separator" />
+            <button id="options-edit" type="button" role="menuitem" tabindex="-1" data-i18n="optionsItem"></button>
+          </div>
+        </div>
+        <div class="menu-section" role="none">
+          <button id="help-menu" type="button" role="menuitem" aria-haspopup="menu" aria-expanded="false" aria-controls="help-items" tabindex="-1" data-i18n="help"></button>
+          <div id="help-items" class="menu-items" role="menu" aria-labelledby="help-menu" hidden>
+            <button id="shortcut-help" type="button" role="menuitem" tabindex="-1" data-i18n="shortcutsItem"></button>
+            <button id="about-help" type="button" role="menuitem" tabindex="-1" data-i18n="aboutItem"></button>
+          </div>
+        </div>
+      </nav>
+      <span id="window-caption" class="window-caption" aria-hidden="true"></span>
+      <button id="report-bug" class="report-bug" type="button" data-i18n-aria-label="report" data-i18n-title="report">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="7" y="7" width="10" height="14" rx="5" />
+          <path d="M9 4l1.5 3M15 4l-1.5 3M12 11v9M3 8l4 2m10 0 4-2M3 14h4m10 0h4M4 20l3.8-2m8.4 0 3.8 2" />
+        </svg>
+      </button>
+    </header>
+
+    <main>
+      <p id="notice" class="notice" role="status" hidden></p>
+      <section id="panel-visual" role="tabpanel" aria-labelledby="tab-visual">
+        <div id="visual-editor" aria-busy="true"></div>
+      </section>
+      <section id="panel-code" role="tabpanel" aria-labelledby="tab-code" hidden>
+        <textarea id="source" data-i18n-aria-label="sourceLabel" data-i18n-placeholder="sourcePlaceholder" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+      </section>
+    </main>
+
+    <div class="mode-switch" id="bottom-tools">
+      <div id="formatting" class="tools formatting" role="group" data-i18n-aria-label="format">
+        <div class="format-group format-left">
+          <button data-format="heading1" type="button" data-i18n-title="heading1" data-i18n-aria-label="heading1">H1</button>
+          <button data-format="heading2" type="button" data-i18n-title="heading2" data-i18n-aria-label="heading2">H2</button>
+          <button data-format="heading3" type="button" data-i18n-title="heading3" data-i18n-aria-label="heading3">H3</button>
+          <button data-format="heading4" type="button" data-i18n-title="heading4" data-i18n-aria-label="heading4">H4</button>
+          <button data-format="heading5" type="button" data-i18n-title="heading5" data-i18n-aria-label="heading5">H5</button>
+          <button data-format="heading6" type="button" data-i18n-title="heading6" data-i18n-aria-label="heading6">H6</button>
+          <button data-format="paragraph" type="button" data-i18n-title="paragraph" data-i18n-aria-label="paragraph">¶</button>
+          <button data-format="bold" class="bold" type="button" data-i18n-title="bold" data-i18n-aria-label="bold">B</button>
+          <button data-format="italic" class="italic" type="button" data-i18n-title="italic" data-i18n-aria-label="italic">I</button>
+          <button data-format="inlineCode" type="button" data-i18n-title="inlineCode" data-i18n-aria-label="inlineCode">&#96;x&#96;</button>
+        </div>
+        <div class="format-group format-right">
+          <button data-format="list" type="button" data-i18n-title="list" data-i18n-aria-label="list">•</button>
+          <button data-format="ordered" type="button" data-i18n-title="ordered" data-i18n-aria-label="ordered">1.</button>
+          <button data-format="quote" type="button" data-i18n-title="quote" data-i18n-aria-label="quote">❝</button>
+          <button data-format="codeBlock" type="button" data-i18n-title="codeBlock" data-i18n-aria-label="codeBlock">&lt;/&gt;</button>
+          <button data-format="rule" type="button" data-i18n-title="rule" data-i18n-aria-label="rule">―</button>
+          <button data-format="lineBreak" type="button" data-i18n-title="lineBreak" data-i18n-aria-label="lineBreak">↵</button>
+          <button data-format="link" type="button" data-i18n-title="link" data-i18n-aria-label="link">↗</button>
+          <button data-format="autoLink" type="button" data-i18n-title="autoLink" data-i18n-aria-label="autoLink">&lt;&gt;</button>
+          <button data-format="image" type="button" data-i18n-title="image" data-i18n-aria-label="image">Img</button>
+          <button data-format="table" type="button" data-i18n-title="table" data-i18n-aria-label="table">▦</button>
+          <button data-format="reference" type="button" data-i18n-title="reference" data-i18n-aria-label="reference">[↗]</button>
+          <button data-format="comment" type="button" data-i18n-title="comment" data-i18n-aria-label="comment">&lt;!&gt;</button>
+        </div>
+      </div>
+      <div role="tablist" data-i18n-aria-label="editMode" class="tabs">
+        <button id="tab-visual" role="tab" aria-selected="true" aria-controls="panel-visual" type="button" data-i18n="visual"></button>
+        <button id="tab-code" role="tab" aria-selected="false" aria-controls="panel-code" tabindex="-1" type="button" data-i18n="code"></button>
+      </div>
+      <button id="show-format" class="show-tools" type="button" aria-controls="formatting" aria-expanded="false" data-i18n="format"></button>
+    </div>
+
+    <div id="drop-area" class="drop-area" hidden data-i18n="dropPrompt"></div>
+
+    <dialog id="format-dialog" aria-labelledby="format-title">
+      <form method="dialog">
+        <h2 id="format-title"></h2>
+        <label id="format-label-field" for="format-label"><span id="format-label-text"></span>
+          <input id="format-label" name="label" type="text" autocomplete="off" />
+        </label>
+        <label id="format-value-field" for="format-value"><span id="format-value-text"></span>
+          <input id="format-value" name="value" type="text" autocomplete="off" />
+        </label>
+        <div class="dialog-actions">
+          <button value="cancel" formnovalidate type="submit" data-i18n="cancel"></button>
+          <button value="insert" class="primary" type="submit" data-i18n="apply"></button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="unsaved" aria-labelledby="unsaved-title" aria-describedby="unsaved-description">
+      <form method="dialog">
+        <h2 id="unsaved-title" data-i18n="unsaved"></h2>
+        <p id="unsaved-description" data-i18n="unsavedDetail"></p>
+        <div class="dialog-actions">
+          <button value="cancel" autofocus data-i18n="cancel"></button>
+          <button value="discard" data-i18n="discard"></button>
+          <button value="save" class="primary" data-i18n="save"></button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="about-dialog" class="help-dialog" aria-labelledby="about-title">
+      <form method="dialog">
+        <div class="about-heading">
+          <img id="about-icon" alt="" width="48" height="48" />
+          <div>
+            <h2 id="about-title" data-i18n="about"></h2>
+            <p id="about-version"></p>
+          </div>
+        </div>
+        <p data-i18n="appDescription"></p>
+        <div class="dialog-actions">
+          <button class="primary" autofocus data-i18n="close"></button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="shortcut-dialog" class="help-dialog" aria-labelledby="shortcut-title">
+      <form method="dialog">
+        <h2 id="shortcut-title" data-i18n="shortcuts"></h2>
+        <dl class="shortcut-list">
+          <dt data-i18n="showMenu"></dt><dd><kbd>F10</kbd></dd>
+          <dt data-i18n="newFile"></dt><dd><kbd data-shortcut="N"></kbd></dd>
+          <dt data-i18n="open"></dt><dd><kbd data-shortcut="O"></kbd></dd>
+          <dt data-i18n="save"></dt><dd><kbd data-shortcut="S"></kbd></dd>
+          <dt data-i18n="switchTab"></dt><dd><kbd data-shortcut="Tab"></kbd></dd>
+          <dt data-i18n="bold"></dt><dd><kbd data-shortcut="B"></kbd></dd>
+          <dt data-i18n="italic"></dt><dd><kbd data-shortcut="I"></kbd></dd>
+          <dt data-i18n="undo"></dt><dd><kbd data-shortcut="Z"></kbd></dd>
+          <dt data-i18n="redo"></dt><dd><kbd data-shortcut="Y"></kbd></dd>
+        </dl>
+        <div class="dialog-actions">
+          <button class="primary" autofocus data-i18n="close"></button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="options-dialog" aria-labelledby="options-title">
+      <form method="dialog">
+        <h2 id="options-title" data-i18n="options"></h2>
+        <fieldset id="appearance-options">
+          <legend data-i18n="style"></legend>
+          <label><input type="radio" name="appearance" value="light" /> <span data-i18n="light"></span></label>
+          <label><input type="radio" name="appearance" value="dark" /> <span data-i18n="dark"></span></label>
+          <label><input type="radio" name="appearance" value="system" checked /> <span data-i18n="system"></span></label>
+        </fieldset>
+        <p id="appearance-status" class="dialog-status" role="status" hidden></p>
+        <label class="language-option" for="language-select">
+          <span data-i18n="language"></span>
+          <select id="language-select">
+            <option value="es" lang="es">Español</option>
+            <option value="en" lang="en">English</option>
+          </select>
+        </label>
+        <p id="language-status" class="dialog-status" role="status" hidden></p>
+        <div class="dialog-actions">
+          <button class="primary" type="submit" data-i18n="close"></button>
+        </div>
+      </form>
+    </dialog>
+
+    <input id="browser-file" type="file" accept=".md,.markdown" hidden />
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
